@@ -107,13 +107,13 @@
     <div id="exit-popup" class="exit-popup fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-10 text-center shadow-2xl relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-2 bg-amber-500"></div>
-            <h3 class="text-3xl font-extrabold text-slate-900 mb-4">Don't Leave Empty-Handed!</h3>
+            <h3 id="popup-title" class="text-3xl font-extrabold text-slate-900 mb-4">Your Niche Potential is Higher Than You Think.</h3>
             <p class="text-slate-600 mb-8 text-lg">Grab our <span class="font-bold text-slate-900">CPM Mastery PDF</span> for free and start dominating your niche today.</p>
             <div class="space-y-3">
-                <input type="email" placeholder="Your best email..." class="w-full px-6 py-4 rounded-xl border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500 transition">
-                <button class="w-full bg-amber-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-amber-600 transition">Send Me the PDF →</button>
+                <input type="email" id="popup-email" placeholder="Your best email..." class="w-full px-6 py-4 rounded-xl border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <button onclick="subscribe()" id="popup-button" class="w-full bg-amber-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-amber-600 transition">Get the Mastery PDF →</button>
             </div>
-            <button onclick="closePopup()" class="mt-6 text-slate-400 text-sm hover:text-slate-600 transition underline">No thanks, I prefer lower CPMs</button>
+            <button onclick="closePopup()" class="mt-6 text-slate-400 text-sm hover:text-slate-600 transition underline">I'll pass for now</button>
         </div>
     </div>
 
@@ -127,6 +127,29 @@
 
         function closePopup() {
             document.getElementById('exit-popup').classList.remove('active');
+        }
+
+        function subscribe() {
+            const email = document.getElementById('popup-email').value;
+            const btn = document.getElementById('popup-button');
+            
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            btn.innerText = 'Processing...';
+            btn.disabled = true;
+            btn.classList.add('bg-slate-400');
+
+            // Simulate lead capture
+            console.log('Capturing lead:', email);
+            setTimeout(() => {
+                closePopup();
+                btn.innerText = 'Get the Mastery PDF →';
+                btn.disabled = false;
+                btn.classList.remove('bg-slate-400');
+            }, 1000);
         }
 
         document.addEventListener('mouseout', (e) => {
